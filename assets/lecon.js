@@ -1,0 +1,41 @@
+// Commun à toutes les leçons : vidéos, diaporamas, agrandissement des images
+{
+document.querySelectorAll('.v').forEach(b => b.onclick = () => {
+  const f = document.createElement('iframe');
+  f.src = b.dataset.embed; f.title = b.getAttribute('aria-label').replace('Lire la vidéo', 'Vidéo');
+  f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  b.replaceWith(f); f.focus();
+});
+
+document.querySelectorAll('.show').forEach(s => {
+  const t = s.querySelector('.track'), figs = [...t.children], th = s.querySelector('.thumbs'), c = s.querySelector('.count');
+  let i = 0;
+  const go = k => t.scrollTo({ left: ((k + figs.length) % figs.length) * t.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const mark = () => {
+    i = Math.round(t.scrollLeft / t.clientWidth) || 0;
+    c.textContent = `${i + 1} / ${figs.length}`;
+    [...th.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+    const b = th.children[i]; th.scrollLeft = b.offsetLeft - th.offsetLeft - th.clientWidth / 2 + b.offsetWidth / 2;
+  };
+  figs.forEach((f, k) => {
+    const m = f.querySelector('img'), b = document.createElement('button'), v = document.createElement('img');
+    v.src = m.getAttribute('src'); v.alt = ''; v.loading = 'lazy'; b.append(v); b.setAttribute('aria-label', 'Afficher : ' + m.alt); b.onclick = () => go(k); th.append(b);
+  });
+  s.querySelector('.prev').onclick = () => go(i - 1);
+  s.querySelector('.next').onclick = () => go(i + 1);
+  t.addEventListener('scroll', mark, { passive: true });
+  mark();
+});
+
+const z = [...document.querySelectorAll('.z')];
+if (z.length) {
+  document.body.insertAdjacentHTML('beforeend', '<dialog aria-label="Image agrandie"><img alt=""><div class="bar"><p></p><button>Précédente</button><button>Suivante</button><button>Fermer</button></div></dialog>');
+  const d = document.querySelector('dialog'), im = d.querySelector('img'), p = d.querySelector('p'), [a, n, x] = d.querySelectorAll('button');
+  let i = 0;
+  const show = k => { i = (k + z.length) % z.length; const s = z[i].firstElementChild; im.src = s.src; im.alt = p.textContent = s.alt; };
+  z.forEach((b, k) => b.onclick = () => { show(k); d.showModal(); });
+  a.onclick = () => show(i - 1); n.onclick = () => show(i + 1); x.onclick = im.onclick = () => d.close();
+  d.onkeydown = e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); };
+}
+}
