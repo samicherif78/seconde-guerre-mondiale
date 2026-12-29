@@ -1,5 +1,13 @@
 # La Seconde Guerre mondiale
 
+## [▶ Ouvrir le site](https://samicherif78.github.io/seconde-guerre-mondiale/)
+
+- [Leçon 1 : une guerre planétaire](https://samicherif78.github.io/seconde-guerre-mondiale/lecon-1/)
+- [Leçon 2 : une guerre totale](https://samicherif78.github.io/seconde-guerre-mondiale/lecon-2/)
+- [Atlas interactif](https://samicherif78.github.io/seconde-guerre-mondiale/atlas/)
+
+## Organisation des fichiers
+
 Site du chapitre. `index.html` est l'accueil ; chaque leçon a son dossier (`lecon-2/` avec ses images et son audio).
 Le style et le fonctionnement communs sont dans `assets/`.
 
