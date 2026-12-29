@@ -28,6 +28,16 @@ document.querySelectorAll('.show').forEach(s => {
   mark();
 });
 
+// Menu : signale la partie en cours de lecture
+const liens = [...document.querySelectorAll('nav a')], cibles = liens.map(a => document.querySelector(a.hash));
+if (liens.length) {
+  const suivre = () => {
+    let k = -1; cibles.forEach((c, i) => { if (c.getBoundingClientRect().top < 140) k = i; });
+    liens.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', suivre, { passive: true }); suivre();
+}
+
 const z = [...document.querySelectorAll('.z')];
 if (z.length) {
   document.body.insertAdjacentHTML('beforeend', '<dialog aria-label="Image agrandie"><img alt=""><div class="bar"><p></p><button>Précédente</button><button>Suivante</button><button>Fermer</button></div></dialog>');
