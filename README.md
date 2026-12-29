@@ -1,6 +1,8 @@
-# La Seconde Guerre mondiale
+# ▶️ [OUVRIR LE SITE](https://samicherif78.github.io/seconde-guerre-mondiale/)
 
-## [▶ Ouvrir le site](https://samicherif78.github.io/seconde-guerre-mondiale/)
+**La Seconde Guerre mondiale : deux leçons et un atlas interactif**
+
+[![Ouvrir le site](assets/couverture.jpg)](https://samicherif78.github.io/seconde-guerre-mondiale/)
 
 - [Leçon 1 : une guerre planétaire](https://samicherif78.github.io/seconde-guerre-mondiale/lecon-1/)
 - [Leçon 2 : une guerre totale](https://samicherif78.github.io/seconde-guerre-mondiale/lecon-2/)
