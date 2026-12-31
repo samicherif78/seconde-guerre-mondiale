@@ -48,4 +48,18 @@ if (z.length) {
   a.onclick = () => show(i - 1); n.onclick = () => show(i + 1); x.onclick = im.onclick = () => d.close();
   d.onkeydown = e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); };
 }
+
+// Plein écran, pour projeter un document ou une carte animée
+if (document.fullscreenEnabled) {
+  const el = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstChild; };
+  const pose = (box, ou) => {
+    const b = el('<button class="outil pe"><i aria-hidden="true"></i><span>Plein écran</span></button>'); ou.append(b);
+    b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
+    box.addEventListener('fullscreenchange', () => b.lastChild.textContent = document.fullscreenElement === box ? 'Quitter le plein écran' : 'Plein écran');
+  };
+  document.querySelectorAll('.projection .task,.projection blockquote').forEach(d => pose(d, d));
+  document.querySelectorAll('.projection .show').forEach(d => pose(d, d.querySelector('.ctl')));
+  document.querySelectorAll('.doc.large,.exo,.redige').forEach(d => { let o = d.querySelector('.outils'); if (!o) { o = el('<div class="outils"></div>'); d.querySelector('h3').after(o); } pose(d, o); });
+  document.querySelectorAll('[data-film],[data-tac]').forEach(f => { pose(f, f.querySelector('.regie')); const c = (f.dataset.tac ? f.nextElementSibling : f.closest('section').querySelector('.film-cle')).cloneNode(true); f.querySelector('.cote').append(c); });
+}
 }

@@ -275,3 +275,18 @@ textarea{display:block;width:100%;min-height:92px;resize:vertical;border:1px sol
 @media print{.lect .lire,.rvoir{display:none}.projection .in{max-width:none}.projection{font-size:14px}}
 .projection .cle{font-size:clamp(16px,1.3vw,22px)}
 @media(max-width:760px){.projection .ctl{flex-wrap:wrap;gap:10px}.projection .ctl button{padding:.5em 1em}}
+/* Leçon 2 en grand */
+.projection .lead{font-size:clamp(21px,1.9vw,34px)}.projection h4{font-size:clamp(21px,1.9vw,32px)}
+.projection blockquote{font-size:clamp(19px,1.5vw,27px);line-height:1.55}.projection .duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.projection :is(.pts,.steps){font-size:clamp(19px,1.6vw,29px);line-height:1.4}.projection .pts li{padding:.7em 0}.projection .steps li{padding:.35em 0}
+.projection .ppl{font-size:clamp(18px,1.4vw,25px);line-height:1.45}.projection .ppl b{font-size:1.3em}.projection .ppl li{padding:1.2em 1.4em}.projection .lnk{font-size:clamp(18px,1.4vw,25px)}
+.projection .task{border-width:3px;padding:clamp(22px,3vw,54px);font-size:clamp(24px,2.2vw,40px);line-height:1.35}.projection .task b{font-size:clamp(28px,2.8vw,50px);font-family:Outfit,Figtree,sans-serif;font-weight:500;margin-bottom:.3em}
+.projection .task .pe{display:flex;margin-top:1em}.projection blockquote .pe{display:flex;margin-top:1em}
+.task:fullscreen,blockquote:fullscreen{margin:0;border:0;border-radius:0;background:#fff;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;padding:5vw}.projection .task:fullscreen{font-size:clamp(30px,4vw,76px)}.projection blockquote:fullscreen{font-size:clamp(21px,2.05vw,39px);line-height:1.5}:is(.task,blockquote):fullscreen .pe{align-self:flex-start}
+@media(max-width:760px){.projection .duo{grid-template-columns:minmax(0,1fr)}}
+/* Diaporama en plein écran : image, légende et vignettes tiennent ensemble */
+.projection .show:fullscreen{padding:2vh 3vw;justify-content:safe center;gap:1.2vh}.show:fullscreen>*{flex:none}.show:fullscreen .track img{max-height:66vh}.show:fullscreen figcaption{font-size:clamp(19px,1.7vw,32px)}.show:fullscreen .ctl{padding-top:0}
+/* Reconstitutions animées */
+.ecran{position:relative;background:#0f2350;min-height:0}.tac canvas{display:block;width:100%;aspect-ratio:1.54}.film .revoir{background:#ffffff1f;border:1px solid #ffffff4d;flex:none}.film .revoir:hover{background:#ffffff38}
+.tac .etapes i{overflow:hidden}.tac .ici i{background:linear-gradient(#ffc24d,#ffc24d) 0/calc(var(--p,1)*100%) 100% no-repeat #5b6a92}
+.film.tac:fullscreen .scene{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(280px,26%)}.film.tac:fullscreen canvas{position:absolute;inset:0;height:100%;aspect-ratio:auto}

@@ -116,16 +116,3 @@ zones.forEach(z => {
 });
 const cop = document.querySelector('.copier'); if (cop) cop.onclick = async () => { const t = [...bilan.querySelectorAll('p:not(.vide)')].map(p => p.textContent).join('\n\n'), dit = document.querySelector('.copie'); if (!t) return dit.textContent = "Rien à copier pour l'instant."; try { await navigator.clipboard.writeText(t); dit.textContent = 'Texte copié.'; } catch { const s = getSelection(); s.selectAllChildren(bilan); dit.textContent = 'Texte sélectionné : faites Ctrl+C pour le copier.'; } };
 }
-
-// Plein écran, pour projeter un document ou une carte animée
-if (document.fullscreenEnabled) {
-  const el = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstChild; };
-  const pose = (box, ou) => {
-    const b = el('<button class="outil pe"><i aria-hidden="true"></i><span>Plein écran</span></button>'); ou.append(b);
-    b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
-    box.addEventListener('fullscreenchange', () => b.lastChild.textContent = document.fullscreenElement === box ? 'Quitter le plein écran' : 'Plein écran');
-  };
-  document.querySelectorAll('.show').forEach(d => pose(d, d.querySelector('.ctl')));
-  document.querySelectorAll('.doc.large,.exo,.redige').forEach(d => { let o = d.querySelector('.outils'); if (!o) { o = el('<div class="outils"></div>'); d.querySelector('h3').after(o); } pose(d, o); });
-  document.querySelectorAll('[data-film]').forEach(f => { pose(f, f.querySelector('.regie')); const c = f.closest('section').querySelector('.film-cle').cloneNode(true); f.querySelector('.cote').append(c); });
-}
