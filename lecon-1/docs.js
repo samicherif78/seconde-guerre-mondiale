@@ -134,5 +134,6 @@ for (const id of ['doc-enjeux', 'doc-camps']) {
   box.querySelectorAll('.filtre button').forEach(b => b.onclick = () => { th = +b.dataset.t; box.querySelectorAll('.filtre button').forEach(o => o.setAttribute('aria-pressed', o === b)); [...z.querySelectorAll('.voie')].forEach((v, k) => v.hidden = th >= 0 && k !== th); if (!ok(c)) pas(1); });
   const q = box.querySelector('.titres'); q.onclick = () => { cache = !cache; q.setAttribute('aria-pressed', cache); box.classList.toggle('masque', cache); va(c); };
   va(0);
+  new ResizeObserver(() => z.style.zoom = Math.max(1, w.clientWidth / 1040)).observe(w);
 }
 }
