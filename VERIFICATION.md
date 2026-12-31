@@ -164,3 +164,11 @@ Dates, tracés, commandants et textes sont écrits de mémoire. Seuls les bilans
 - Plus petit écart de couleur entre deux camps, vision normale et daltonismes simulés compris : 18, contre 5 dans la version précédente (Vichy et neutres en tritanopie). Mesure : `node tests/couleurs.mjs`.
 - Un vert plus vif pour l'Axe a été écarté : pour une personne protanope, il se confondait presque avec le rouge de l'URSS.
 - Le halo clair des côtes est tracé sur une côte simplifiée, une fois la carte arrêtée : il est décoratif et ne sert pas à lire un tracé.
+
+## Drapeaux
+
+- 42 drapeaux redessinés de mémoire dans un cadre commun de 30 × 20 : proportions, nuances et armoiries (Canada, Union sud-africaine, Empire des Indes, Slovaquie, Italie) sont simplifiées. À comparer à une source vexillologique avant un usage imprimé.
+- Le drapeau du IIIe Reich (1935-1945) figure comme document historique, sur demande de l'utilisateur, à la place de la règle initiale qui excluait les symboles nazis. Son exposition publique est encadrée par la loi dans plusieurs pays (article R645-1 du Code pénal en France, § 86a StGB en Allemagne), avec des exceptions pour l'histoire ou l'enseignement : à vérifier pour votre usage.
+- Camps des 50 offensives et des 60 batailles : établis de mémoire (`src/flags.mjs`), limités aux principaux pays engagés. La carte montre trois drapeaux au plus par camp, la fiche les donne tous.
+- « Attaque » désigne le camp à l'initiative de l'engagement ; ce choix se discute pour quelques batailles navales (mer des Philippines, golfe de Leyte) et pour Khalkhin-Gol.
+- Sans drapeau dessiné : Mongolie, Croatie, Albanie, Irak, Iran, Amérique latine et autres États non représentés.
