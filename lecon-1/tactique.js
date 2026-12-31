@@ -1,6 +1,7 @@
-// Leçon 1 : reconstitutions animées (Blitzkrieg, Pearl Harbor, débarquement de Normandie)
+// Leçon 1 : reconstitutions animées (Blitzkrieg, Pearl Harbor, débarquement de Normandie), version simple
+// Sert seulement quand la 3D (tactique3d.js) n'est pas disponible.
 // Le temps T avance de 1 par étape : chaque image se déduit de T, donc tout peut être mis en pause ou rejoué.
-{
+if (!window.TAC3D) {
 const AXE = '#4fe0b0', ALL = '#8fbcff', NUIT = '#0b1633', OR = '#ffc24d', calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fonds = {}, fond = n => fonds[n] ??= new Path2D(TAC[n]);
 const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), doux = x => (x = borne(x), x * x * (3 - 2 * x)), hasard = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5; return x - Math.floor(x); };
