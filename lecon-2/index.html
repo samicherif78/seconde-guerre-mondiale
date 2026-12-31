@@ -6,7 +6,8 @@
 <title>Leçon 2 : une guerre totale</title>
 <meta name="description" content="Leçon 2 sur la Seconde Guerre mondiale : innover et produire pour anéantir l'adversaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=12">
+<link rel="stylesheet" href="../assets/style.css?v=14">
+<link rel="stylesheet" href="lecon2.css?v=1">
 </head>
 <body class="titre">
 <header style="background-image:linear-gradient(#0c1630b3,#0c163099 50%,#0c1630b3),url(images/couverture.jpg)">
@@ -16,7 +17,8 @@
 <main class="projection">
 <section><div class="in"><h2>Comment les sciences et l'industrie sont-elles mobilisées pour anéantir l'ennemi ?</h2>
 <div class="audio"><b>Résumé audio : la guerre totale</b>
-<audio controls preload="metadata" src="audio/resume-guerre-totale.m4a"></audio></div></div></section>
+<audio controls preload="metadata" src="audio/resume-guerre-totale.m4a"></audio></div>
+<div class="seg niveau" role="group" aria-label="Niveau de lecture"><button data-n="1" aria-pressed="true">Essentiel</button><button data-n="2" aria-pressed="false">Approfondi</button></div></div></section>
 
 <section id="a"><div class="in"><h2>A. Produire en masse : comment mobiliser l'industrie ?</h2>
 <div class="duo">
@@ -40,7 +42,12 @@
 <div class="ctl"><button class="prev">Précédente</button><span class="count" aria-live="polite"></span><button class="next">Suivante</button></div>
 <div class="thumbs"></div></div>
 <h3>Montrer qu'il s'agit d'une guerre industrielle</h3>
-<ul class="pts"><li>Lancement du programme « Victory Program » par le président Roosevelt</li><li>Produire en masse : augmentation de la production d'avions, de chars, de navires</li><li>Objectif : combattre et détruire l'Allemagne et le Japon</li><li>Produire des armes à une vitesse record, en grande quantité</li><li>Mobilisation des usines</li><li>Mobilisation des femmes pour produire dans l'industrie</li><li>Financer la guerre : trouver des ressources financières pour produire des armes</li><li>Mobilisation des grandes entreprises américaines : Boeing, Ford, IBM, General Motors</li><li>URSS : déplacement des usines en Sibérie</li></ul></div></section>
+<ul class="pts"><li>Lancement du programme « Victory Program » par le président Roosevelt</li><li>Produire en masse : augmentation de la production d'avions, de chars, de navires</li><li>Objectif : combattre et détruire l'Allemagne et le Japon</li><li>Produire des armes à une vitesse record, en grande quantité</li><li>Mobilisation des usines</li><li>Mobilisation des femmes pour produire dans l'industrie</li><li>Financer la guerre : trouver des ressources financières pour produire des armes</li><li>Mobilisation des grandes entreprises américaines : Boeing, Ford, IBM, General Motors</li><li>URSS : déplacement des usines en Sibérie</li></ul>
+<div data-info="minute"></div>
+<div data-info="production"></div>
+<div data-info="course"></div>
+<div data-info="vitesse"></div>
+<div data-info="travail"></div></div></section>
 
 <section id="b"><div class="in"><h2>B. Innover et mobiliser les scientifiques pour produire des armes nouvelles</h2>
 <div class="show" role="group" aria-label="Diaporama : armes nouvelles">
@@ -84,6 +91,15 @@
 <p class="task"><b>Travail</b>Expliquer quel est l'objectif des bombardements allemands sur Londres en 1940.</p>
 
 <h3 id="allemagne">Exemple 2 : les bombardements anglo-américains sur les villes allemandes entre 1942 et 1945</h3>
+<h4 class="ech">À l'échelle de l'Allemagne</h4>
+<div data-tac="bombes"></div><ul class="cle film-cle"><li>Relief accentué, trajets simplifiés</li><li class="src3">Relief : Terrain Tiles (AWS). Image satellite : IGN, Géoplateforme. Raids et tonnages : base THOR (armée de l'air américaine), doublons retirés, chiffres approchés. Rayons d'action et nombre d'avions : Wikipédia (en anglais).</li></ul>
+<div data-info="raids"></div>
+<div data-info="cibles"></div>
+<h4 class="ech">À l'échelle d'une ville : Hambourg</h4>
+<div data-tac="hambourg"></div><ul class="cle film-cle"><li>Ville reconstituée : plan actuel, îlots d'avant-guerre restitués dans les quartiers détruits</li><li>État des bâtiments : estimation par quartier, pas un relevé maison par maison</li><li class="src3">Bâtiments, eau et rues : Overture Maps et OpenStreetMap (licence ODbL). Relief : Terrain Tiles (AWS). Raids et bilans : Wikipédia (en anglais), « Bombing of Hamburg in World War II ».</li></ul>
+<div data-info="effets"></div>
+<div data-info="civils"></div>
+<h4 class="ech">Les photographies</h4>
 <div class="row">
 <figure style="--r:1.395"><button class="z" aria-label="Agrandir : Cologne en ruines"><img src="images/cologne.jpg" width="1200" height="860" loading="lazy" alt="Cologne en ruines"></button><figcaption>Cologne en ruines <small>Source : <a href="https://en.wikipedia.org/wiki/Bombing_of_Cologne_in_World_War_II" target="_blank" rel="noopener">en.wikipedia.org</a></small></figcaption></figure>
 <figure style="--r:1.295"><button class="z" aria-label="Agrandir : La cathédrale de Cologne au milieu des ruines"><img src="images/cathedrale-cologne.jpg" width="1290" height="996" loading="lazy" alt="La cathédrale de Cologne au milieu des ruines"></button><figcaption>La cathédrale de Cologne au milieu des ruines <small>Source : <a href="https://rarehistoricalphotos.com/cologne-cathedra-allied-bombings-1944/" target="_blank" rel="noopener">rarehistoricalphotos.com</a></small></figcaption></figure>
@@ -92,6 +108,7 @@
 <figure style="--r:1.302"><button class="z" aria-label="Agrandir : Hambourg bombardée, 1945"><img src="images/hambourg.jpg" width="1191" height="915" loading="lazy" alt="Hambourg bombardée, 1945"></button><figcaption>Hambourg bombardée, 1945 <small>Source : <a href="https://www.pinterest.com/pin/473511348306462181/" target="_blank" rel="noopener">pinterest.com</a></small></figcaption></figure>
 <figure style="--r:1.421"><button class="z" aria-label="Agrandir : Dresde après le bombardement de février 1945"><img src="images/dresde.jpg" width="1033" height="727" loading="lazy" alt="Dresde après le bombardement de février 1945"></button><figcaption>Dresde après le bombardement de février 1945 <small>Source : <a href="http://poisonpage.blogspot.com.au/2008/10/dresden-bombings-in-second-world-war.html" target="_blank" rel="noopener">poisonpage.blogspot.com.au</a></small></figcaption></figure>
 </div>
+<div data-info="debat"></div>
 <p class="task"><b>Travail</b>Expliquer l'objectif des bombardements alliés sur les villes allemandes et japonaises.</p>
 <div class="row">
 <figure style="--r:1.778"><button class="v" data-embed="https://geo.dailymotion.com/player.html?video=x27mf5" aria-label="Lire la vidéo : Bombardement sur Dresde, février 1945"><img src="images/video-dresde.jpg" width="1280" height="720" loading="lazy" alt=""><span class="play"></span></button><figcaption>Bombardement sur Dresde, février 1945 <small><a href="https://www.dailymotion.com/video/x27mf5" target="_blank" rel="noopener">Ouvrir sur Dailymotion</a></small></figcaption></figure>
@@ -120,6 +137,8 @@
 <div class="thumbs"></div></div></div></section>
 </main>
 <footer><div class="in"><a href="../lecon-1/index.html">Leçon 1 : une guerre planétaire</a><a href="../index.html">Toutes les leçons</a></div></footer>
+<script src="tactique3d.js?v=1"></script>
 <script src="../assets/lecon.js?v=3"></script>
+<script src="info.js?v=1"></script>
 </body>
 </html>
