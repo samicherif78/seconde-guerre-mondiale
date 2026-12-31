@@ -9,6 +9,16 @@ const C = { a: '#125a4b', l: '#2563c4', u: '#de4b3b', c: '#e5b03f', v: '#8f7cc0'
 document.body.prepend(el(`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(DOC.fl).map(([k, [, s]]) => `<symbol id="f-${k}" viewBox="0 0 30 20">${s}</symbol>`).join('')}${Object.entries(C).map(([k, c]) => `<pattern id="h-${k}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2.6" height="5" fill="${c}"/></pattern>`).join('')}</defs></svg>`));
 document.querySelectorAll('[data-dr]').forEach(n => n.insertAdjacentHTML('afterbegin', drap(n.dataset.dr)));
 
+// Lecteur : fait défiler un document. pas() avance et renvoie false à la fin
+const lecteur = (box, delai, debut, pas, muet) => {
+  const d = box.querySelector('.dates'), l = el('<div class="lect"><button class="lire" aria-label="Lire le document"><i></i></button></div>'), b = l.firstChild; let h;
+  d.before(l); l.append(d);
+  const stop = () => { clearTimeout(h); h = 0; box.classList.remove('joue'); b.setAttribute('aria-label', 'Lire le document'); muet?.setAttribute('aria-live', 'polite'); };
+  const suite = () => h = setTimeout(() => pas() ? suite() : stop(), delai());
+  b.onclick = () => { if (h) return stop(); box.classList.add('joue'); b.setAttribute('aria-label', 'Mettre en pause'); muet?.setAttribute('aria-live', 'off'); debut(); suite(); };
+  d.addEventListener('click', stop); return stop;
+};
+
 // Deux niveaux de lecture : l'essentiel, ou l'essentiel et les compléments
 document.querySelectorAll('.niveau button').forEach(b => b.onclick = () => {
   const on = b.dataset.n === '2'; document.body.classList.toggle('approfondi', on);
@@ -30,6 +40,7 @@ document.querySelectorAll('.niveau button').forEach(b => b.onclick = () => {
   const va = i => { k = i; ps.forEach((p, j) => p.setAttribute('class', DOC.monde[j][1].split(' ')[i])); bs.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); txt.innerHTML = `<b>${T[i][0]}</b> ${T[i][1]} <span class="plus">${T[i][2]}</span>`; vide(); };
   svg.addEventListener('pointerover', e => e.target.dataset?.n && dit(e.target)); svg.addEventListener('click', e => e.target.dataset?.n && dit(e.target)); svg.addEventListener('pointerleave', e => e.pointerType === 'mouse' && vide());
   bs.forEach((b, i) => b.onclick = () => va(i)); va(0);
+  lecteur(box, () => document.body.classList.contains('approfondi') ? 9000 : 6500, () => k === 3 && va(0), () => { va(k + 1); return k < 3; });
 }
 
 // 3. Qui est en guerre, et quand ?
@@ -60,17 +71,34 @@ document.querySelectorAll('.niveau button').forEach(b => b.onclick = () => {
     out.innerHTML = [['Camp de l\'Axe', s.a, 'a'], ['Camp des Alliés', s.l, 'l']].map(([n, x, c]) => `<div><b><i class="pt ${c}"></i>${n}</b><ul>${x.join('') || '<li>Aucun pays</li>'}</ul></div>`).join('');
     box.querySelectorAll('.dates button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === v));
   };
-  r.oninput = () => va(r.value); box.querySelectorAll('.dates button').forEach(b => b.onclick = () => va(b.dataset.v)); va(27);
+  const stop = lecteur(box, () => 350, () => +r.value >= 98 && va(-6), () => { va(+r.value + 1); return +r.value < 98; }, out);
+  r.oninput = () => { stop(); va(r.value); }; box.querySelectorAll('.dates button').forEach(b => b.onclick = () => va(b.dataset.v)); va(27);
 }
 
-// 4 et 5. Cartes numérotées : chaque numéro ouvre sa fiche
+// 4 et 5. Cartes numérotées : chaque numéro ouvre son explication, sur le côté
 for (const k of ['eu', 'as']) {
-  const box = $('#doc-' + k), svg = box.querySelector('svg'), D = DOC[k], ds = [...box.querySelectorAll('details')];
-  svg.innerHTML = D.base.map(([, c, d]) => `<path class="${c[0]}${c[1] === 'k' ? 'k' : ''}" d="${d}"/>`).join('') + Object.entries(D.z).map(([n, d]) => `<path class="zone" data-z="${n}" d="${d}"/>`).join('') + '<g class="noms">' + Object.entries(D.lab).map(([n, [x, y]]) => `<text x="${x}" y="${y}">${n}</text>`).join('') + '</g>' + Object.entries(D.pin).map(([n, [x, y]]) => `<g class="pin" data-z="${n}" transform="translate(${x} ${y})"><circle r="26" fill="transparent"/><circle class="d" r="17"/><text y="6">${n}</text></g>`).join('');
-  const maj = () => ds.forEach((d, i) => svg.querySelectorAll(`[data-z="${i + 1}"]`).forEach(n => n.classList.toggle('on', d.open)));
-  ds.forEach(d => d.addEventListener('toggle', () => { if (d.open) ds.forEach(x => x !== d && (x.open = false)); maj(); }));
-  svg.addEventListener('click', e => { const p = e.target.closest('[data-z]'); if (p) { const d = ds[p.dataset.z - 1]; d.open = !d.open; } });
-  maj();
+  const box = $('#doc-' + k), svg = box.querySelector('svg'), D = DOC[k], pan = box.querySelector('.panneau'), rs = [...pan.children]; let o = -1;
+  svg.innerHTML = D.base.map(([, c, d]) => `<path class="${c[0]}${c[1] === 'k' ? 'k' : ''}" d="${d}"/>`).join('') + Object.entries(D.z).map(([n, d]) => `<path class="zone" data-z="${n}" d="${d}"/>`).join('') + '<g class="noms">' + Object.entries(D.lab).map(([n, [x, y]]) => `<text x="${x}" y="${y}">${n}</text>`).join('') + '</g>' + Object.entries(D.pin).map(([n, [x, y]]) => `<g class="pin" data-z="${n}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${n}, voir la réponse" aria-expanded="false"><circle r="24" fill="transparent"/><circle class="d" r="17"/><text y="6">${n}</text></g>`).join('');
+  const va = n => { o = n; rs.forEach((r, i) => r.classList.toggle('on', i === n)); pan.classList.toggle('on', n >= 0); svg.querySelectorAll('[data-z]').forEach(e => { const y = +e.dataset.z === n + 1; e.classList.toggle('on', y); e.hasAttribute('role') && e.setAttribute('aria-expanded', y); }); };
+  const x = el('<button class="fermer" aria-label="Masquer la réponse">×</button>'); pan.append(x);
+  x.onclick = () => { const n = o + 1; va(-1); svg.querySelector(`.pin[data-z="${n}"]`).focus({ preventScroll: true }); };
+  const clic = e => { const p = e.target.closest('[data-z]'); if (p) { const n = p.dataset.z - 1; va(n === o ? -1 : n); } };
+  svg.addEventListener('click', clic); svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clic(e); } });
+  box.addEventListener('keydown', e => e.key === 'Escape' && o >= 0 && x.click());
+}
+
+// Réponses cachées : la classe cherche, puis une touche dévoile
+for (const id of ['doc-enjeux', 'doc-camps']) {
+  const box = $('#' + id), cs = [...box.querySelectorAll('.cache')];
+  const tout = el('<button class="outil tout">Tout afficher</button>');
+  const maj = () => tout.textContent = cs.every(c => c.classList.contains('vu')) ? 'Tout masquer' : 'Tout afficher';
+  cs.forEach(c => {
+    const court = c.tagName === 'SPAN', r = document.createElement(court ? 'span' : 'div'), b = el(`<button>${court ? '?<span class="sr"> Voir le nom du pays</span>' : 'Voir la réponse'}</button>`);
+    r.className = 'r'; r.tabIndex = -1; r.append(...c.childNodes); c.append(r, b);
+    b.onclick = () => { c.classList.add('vu'); r.focus({ preventScroll: true }); maj(); };
+  });
+  tout.onclick = () => { const v = tout.textContent === 'Tout afficher'; cs.forEach(c => c.classList.toggle('vu', v)); maj(); };
+  box.querySelector('h3').after(el('<div class="outils"></div>')); box.querySelector('.outils').append(tout);
 }
 
 // Frise des grandes étapes
@@ -104,7 +132,7 @@ for (const k of ['eu', 'as']) {
   const ok = i => th < 0 || E[i][3] === th, pas = s => { let i = c; do i = (i + s + E.length) % E.length; while (!ok(i)); va(i, true); };
   bt.forEach((b, i) => b.onclick = () => va(i)); box.querySelector('.prec').onclick = () => pas(-1); box.querySelector('.suiv').onclick = () => pas(1);
   box.querySelectorAll('.filtre button').forEach(b => b.onclick = () => { th = +b.dataset.t; box.querySelectorAll('.filtre button').forEach(o => o.setAttribute('aria-pressed', o === b)); [...z.querySelectorAll('.voie')].forEach((v, k) => v.hidden = th >= 0 && k !== th); if (!ok(c)) pas(1); });
-  const q = box.querySelector('.cache'); q.onclick = () => { cache = !cache; q.setAttribute('aria-pressed', cache); box.classList.toggle('masque', cache); va(c); };
+  const q = box.querySelector('.titres'); q.onclick = () => { cache = !cache; q.setAttribute('aria-pressed', cache); box.classList.toggle('masque', cache); va(c); };
   va(0);
 }
 }
