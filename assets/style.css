@@ -20,6 +20,12 @@ header .in{margin-bottom:0;padding-bottom:64px}
 .top{position:absolute;inset:0 0 auto}.top .in{padding-block:22px}
 .top a{color:#fff;font-weight:600;text-decoration:none}.top a:hover{text-decoration:underline}
 
+/* Couverture avec grand titre centré */
+.titre header{align-items:center}
+.titre header>.in{margin:auto;padding-block:80px 48px;text-align:center}
+.titre h1{max-width:none;font-size:clamp(44px,8.4vw,116px);line-height:1.04;text-shadow:0 2px 24px #0c163099}
+.titre h1 span{display:block;font-size:max(.4em,22px);line-height:1.2;margin-bottom:.5em}
+
 /* Menu */
 nav{position:sticky;top:0;z-index:5;background:var(--fond);border-block:1px solid var(--trait)}
 nav .in{display:flex;overflow-x:auto;gap:30px;scrollbar-width:none}
