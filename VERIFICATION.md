@@ -83,7 +83,7 @@ Vingt batailles sur soixante ont un bilan. Les chiffres ont été lus dans des r
 
 ## Couleurs
 
-Axe en vert sombre (#24523a), Alliés en bleu franc (#1f5fbf), URSS en rouge (#d64a3f), Chine en ocre (#d3a53c), à la demande de l'utilisateur ; ces teintes remplacent celles du prompt d'origine. Le vert et le rouge sont séparés par la luminosité, mais restent la paire la plus difficile pour les personnes protanopes. Noms, hachures et fiches donnent la même information sans la couleur.
+Axe en vert profond (#125a4b), Alliés en bleu franc (#2563c4), URSS en rouge (#de4b3b), Chine en ocre (#e5b03f), régime de Vichy en violet (#8f7cc0), neutres en sable (#cdc8ba), à la demande de l'utilisateur ; ces teintes remplacent celles du prompt d'origine. Le vert et le rouge sont séparés par la luminosité, mais restent la paire la plus difficile pour les personnes protanopes. Noms, hachures et fiches donnent la même information sans la couleur.
 
 ## Mer et air, forces, crimes de masse, villes (jalon 4)
 
@@ -159,7 +159,8 @@ Dates, tracés, commandants et textes sont écrits de mémoire. Seuls les bilans
 - **Daltonisme** (`tests/couleurs.mjs`) : Vichy et les neutres se ressemblent, surtout en tritanopie. L'étiquette « État français (Vichy) » et la fiche lèvent le doute.
 - **Navigateurs** : Firefox et Safari non testés. Fluidité mesurée sans carte graphique, pas sur un portable réel.
 
-## Ambiance claire
+## Palette et habillage (dernière version)
 
-- Océan, fond et panneaux éclaircis à la demande. Couleurs des camps inchangées, sauf l'Axe : `#1c5a45` au lieu de `#24523a`.
-- Un vert plus vif a été écarté : pour une personne protanope, il se confondait presque avec le rouge de l'URSS (écart de 6 à 8, contre 17 avec le vert retenu).
+- Plus petit écart de couleur entre deux camps, vision normale et daltonismes simulés compris : 18, contre 5 dans la version précédente (Vichy et neutres en tritanopie). Mesure : `node tests/couleurs.mjs`.
+- Un vert plus vif pour l'Axe a été écarté : pour une personne protanope, il se confondait presque avec le rouge de l'URSS.
+- Le halo clair des côtes est tracé sur une côte simplifiée, une fois la carte arrêtée : il est décoratif et ne sert pas à lire un tracé.
